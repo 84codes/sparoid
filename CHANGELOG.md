@@ -1,3 +1,6 @@
+## [Unreleased]
+- Client: works when IPv6 is disabled in the kernel (`ipv6.disable=1`). `send` and `connect` to anything but a loopback IPv4 address used to fail with "Failed to create socket: Address family not supported by protocol". Now no public IPv6 address is sent, and IPv6 addresses of the host are skipped with a warning, like other per-address failures
+
 ## 2.1.0 - 2026-11-17
 - Server: profiles, each `[section]` in the config file has its own keys and its own command, so that different keys can open up for different services (eg. SSH and PostgreSQL). The profile is selected by the HMAC key that authenticates the packet. Config files without sections work as before
 - Server: refuses to start if a profile lacks a key, a hmac-key or a command, if no keys are configured at all, or if the same HMAC key is used in more than one profile

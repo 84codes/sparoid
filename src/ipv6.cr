@@ -8,15 +8,13 @@ class IPv6
   # Returns nil if no global IPv6 address is available.
   def self.public_ipv6 : String?
     socket = UDPSocket.new(Socket::Family::INET6)
-    begin
-      socket.connect(GOOGLE_DNS)
-      addr = socket.local_address
-      return addr.address if global?(addr.address)
-    rescue
-    ensure
-      socket.close
-    end
+    socket.connect(GOOGLE_DNS)
+    addr = socket.local_address
+    addr.address if global?(addr.address)
+  rescue
     nil
+  ensure
+    socket.try &.close
   end
 
   # Check if an IPv6 address is globally reachable.

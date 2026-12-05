@@ -77,4 +77,12 @@ describe IPv6 do
       IPv6.global?("not-an-ip").should be_false
     end
   end
+
+  unless kernel_ipv6?
+    describe ".public_ipv6" do
+      it "returns nil when the kernel has no IPv6" do
+        IPv6.public_ipv6.should be_nil
+      end
+    end
+  end
 end
