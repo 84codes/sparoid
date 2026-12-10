@@ -128,6 +128,7 @@ describe Sparoid::Server do
   end
 
   it "can accept IPv4 connections on ::" do
+    pending!("the kernel has no IPv6") unless kernel_ipv6?
     last_ip = nil
     cb = ->(ip : String, _family : Socket::Family) { last_ip = ip }
     address = Socket::IPAddress.new("::", ADDRESS.port)
@@ -317,6 +318,16 @@ describe Sparoid::Client do
 
     it "returns nothing when there were no addresses" do
       Sparoid::Client.process_send_results("example.com", [] of {Socket::IPAddress, Exception?}).should be_empty
+    end
+  end
+
+  unless kernel_ipv6?
+    describe ".send" do
+      it "raises SendError for an IPv6 only host when the kernel has no IPv6" do
+        expect_raises(Sparoid::Client::SendError, /Failed to create socket/) do
+          Sparoid::Client.send(KEYS.first, HMAC_KEYS.first, "::1", ADDRESS.port)
+        end
+      end
     end
   end
 end
